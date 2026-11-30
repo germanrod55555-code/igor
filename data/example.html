@@ -18,7 +18,7 @@ with TemporaryDirectory() as directory:
     con.close()</pre><p class="note">Файл: 04 Программа/Проверочный пример.py. Пример импортирует функции проекта.</p></section><section id="interactive-example"><h2>Изменить данные и выполнить</h2><p>Введите свои значения или оставьте контрольный пример. Ответ ниже пересчитывается кнопкой запуска.</p><form novalidate><div class="ex-fields"></div><button id="run-example" type="submit">Запустить расчёт</button><button id="reset-example" data-ex-reset type="button">Вернуть пример</button><button data-ex-save type="button">Скачать результат JSON</button></form><p class="ex-status" role="status" aria-live="polite"></p><div class="ex-output"></div><p class="note">Браузер выполняет соответствующий учебный расчёт на JavaScript. Полная реализация Python и её зависимости находятся в программе.</p></section></div>
 <details><summary>Функция в исходном коде</summary><p>engine.py</p><pre>def connect(path=None, deduplicate=True):
     c=duckdb.connect();c.execute("SET threads=2");c.execute("SET memory_limit='1GB'")
-    path=Path(path or ROOT/'data'/igor/'retail.parquet')
+    path=Path(path or ROOT/'data'/'retail.parquet')
     escaped=str(path).replace("'","''")
     source=f"read_parquet('{escaped}')" if path.suffix=='.parquet' else f"read_csv('{escaped}',header=true,columns={COLS},nullstr='')"
     c.execute(f'CREATE VIEW raw AS SELECT * FROM {source}')

@@ -3,7 +3,7 @@ document.querySelectorAll('[data-package]').forEach(link=>link.addEventListener(
   const kind=link.dataset.package, status=document.querySelector('[data-download-status="'+kind+'"]');
   link.dataset.busy='1';link.setAttribute('aria-disabled','true');status.textContent='Подготавливаем полный архив…';
   try{
-    const base=new URL('../downloads/'+kind+'/igor/',location.href);
+    const base=new URL('../downloads/'+kind+'/',location.href);
     const response=await fetch(new URL('package.json',base));if(!response.ok)throw new Error('manifest');
     const info=await response.json(),pieces=[];let loaded=0;
     for(const name of info.parts){
